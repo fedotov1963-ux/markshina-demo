@@ -126,6 +126,23 @@
     .form__row { grid-template-columns: 1fr; }
     .done { padding: var(--v-6) var(--v-5); }
   }
+
+  /* ---- мобильная версия: всё по центру, шрифт аккуратнее ------------------ */
+  @media (max-width: 860px) {
+    .v-page { --v-t-base: .95rem; --v-t-lg: 1.08rem; --v-t-xl: 1.3rem; }
+    .page { text-align: center; }
+    .page__head { margin-inline: auto; }
+    .page__head .v-display { font-size: 1.5rem; }
+    .page__head .v-lede { margin-inline: auto; }
+    .field .v-label { padding-left: 0; }
+    .field input, .field select, .field textarea { text-align: center; }
+    .day-off { text-align: center; }
+    .slots-note { text-align: center; }
+    .sum dl div { justify-items: center; }
+    .how li { grid-template-columns: 1fr; justify-items: center; gap: var(--v-2); }
+    .contacts { justify-items: center; }
+    .foot { justify-content: center; }
+  }
 </style>
 </head>
 <body>

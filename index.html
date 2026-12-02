@@ -210,6 +210,24 @@
     .book button.v-btn { justify-content: center; }
     .close__tel { font-size: var(--v-t-lg); }
   }
+
+  /* ---- мобильная версия: всё по центру, шрифт аккуратнее ------------------ */
+  @media (max-width: 860px) {
+    .v-page { --v-t-base: .95rem; --v-t-lg: 1.08rem; --v-t-xl: 1.3rem; --v-t-2xl: 1.5rem; }
+    main { text-align: center; }
+    .hero__copy { margin-inline: var(--v-gutter); }
+    .hero__copy .v-display { font-size: clamp(1.4rem, 1.3rem + .8vw, 1.7rem); }
+    .v-lede, .services__incl, .reviews__text { margin-inline: auto; }
+    .hero__cta, .season-cta, .book__alt { justify-content: center; }
+    .season-grid h3, .services__list h3 { font-size: 1.05rem; }
+    .steps__step { margin-inline: auto; }
+    .steps__step .v-display { font-size: 1.3rem; }
+    .reviews__head, .reviews__rating { justify-content: center; }
+    .services__list li { justify-items: center; }
+    .close__tel { justify-self: center; }
+    .close__meta { justify-items: center; }
+    .foot { justify-content: center; text-align: center; }
+  }
 </style>
 </head>
 <body>
