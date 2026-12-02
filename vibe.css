@@ -222,4 +222,18 @@ body:has(> .v-page) { margin: 0; }
   .v-page [data-v-in] > * { opacity: 1; transform: none; transition: none; }
   .v-page [data-v-act="pan"] [data-v-stage] { overflow-x: auto; }
   .v-page [data-v-pan] { transform: none !important; }
+
+  /* Закреплённые сцены — в обычную вертикальную ленту: реплики стоят
+     в потоке друг за другом, а не накладываются друг на друга на одной сцене.
+     Абсолютные слои (фон, шторка) растягиваются на весь акт. */
+  .v-page [data-v-act="pin"] { height: auto; }
+  .v-page [data-v-act="pin"] [data-v-stage] {
+    position: static; height: auto; overflow: visible;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: var(--v-6); padding: var(--v-section) var(--v-gutter);
+  }
+  .v-page [data-v-act="pin"] .v-copy {
+    position: relative; transform: none !important;
+    max-width: var(--v-measure); text-align: left;
+  }
 }
