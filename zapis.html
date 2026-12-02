@@ -38,10 +38,12 @@
   .bar__right { display: flex; align-items: center; gap: var(--v-4); }
   .bar__tel { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-2); }
   @media (max-width: 700px) {
+    /* размеры привязаны к ширине экрана: крупный системный шрифт не разъедет шапку */
+    .bar { padding-inline: 10px; gap: 6px; }
     .bar__tel { display: none; }
-    .bar .v-btn { padding: 0 1em; min-height: 44px; font-size: .8rem; }
-    .bar__right { gap: var(--v-2); }
-    .bar__mark { font-size: .85rem; }
+    .bar .v-btn { padding: 0 .75em; min-height: 42px; font-size: clamp(10px, 3vw, 12.5px); }
+    .bar__right { gap: 6px; min-width: 0; }
+    .bar__mark { font-size: clamp(11px, 3.4vw, 12.8px); }
   }
 
   /* ---- каркас страницы --------------------------------------------------- */
@@ -121,7 +123,8 @@
     border-top: 1px solid var(--v-hair); font-size: var(--v-t-xs); color: var(--v-ink-soft); flex-wrap: wrap; }
 
   @media (max-width: 860px) {
-    .page__grid { grid-template-columns: 1fr; gap: var(--v-7); }
+    .page__grid { grid-template-columns: minmax(0, 1fr); gap: var(--v-7); }
+    .page__grid > * { min-width: 0; }
     .aside { position: static; }
     .form__row { grid-template-columns: 1fr; }
     .done { padding: var(--v-6) var(--v-5); }
@@ -142,6 +145,8 @@
     .how li { grid-template-columns: 1fr; justify-items: center; gap: var(--v-2); }
     .contacts { justify-items: center; }
     .foot { justify-content: center; }
+    /* длинная кнопка «Записаться на …» переносится, а не раздвигает форму */
+    .form__foot .v-btn { white-space: normal; text-align: center; }
   }
 </style>
 </head>

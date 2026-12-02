@@ -49,10 +49,12 @@
   .bar__right { display: flex; align-items: center; gap: var(--v-4); }
   .bar__tel { text-decoration: none; font-weight: 600; font-size: var(--v-t-sm); color: var(--v-ink); display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--v-2); }
   @media (max-width: 700px) {
+    /* размеры привязаны к ширине экрана: крупный системный шрифт не разъедет шапку */
+    .bar { padding-inline: 10px; gap: 6px; }
     .bar__tel { display: none; }
-    .bar .v-btn { padding: 0 1em; min-height: 44px; font-size: .8rem; }
-    .bar__right { gap: var(--v-2); }
-    .bar__mark { font-size: .85rem; }
+    .bar .v-btn { padding: 0 .75em; min-height: 42px; font-size: clamp(10px, 3vw, 12.5px); }
+    .bar__right { gap: 6px; min-width: 0; }
+    .bar__mark { font-size: clamp(11px, 3.4vw, 12.8px); }
   }
   @media (max-width: 860px) { .bar.is-scrolled { background: rgb(10 14 20 / .96); } }
 
@@ -124,7 +126,12 @@
   @media (max-width: 860px) {
     .services { grid-template-columns: 1fr; gap: var(--v-7); }
     .services__fig { display: none; }
-    .tariff__row { grid-template-columns: 5.4rem 1fr 1fr; gap: var(--v-3); }
+    .services > * { min-width: 0; }
+    .tariff { min-width: 0; }
+    /* радиус — строкой по центру, цены — двумя колонками ниже: влезает в любую ширину */
+    .tariff__row { grid-template-columns: 1fr 1fr; gap: var(--v-2) var(--v-4); }
+    .tariff__row > span:first-child { grid-column: 1 / -1; text-align: center; }
+    .tariff__row > span:not(:first-child) { text-align: center; }
     .tariff__row .price, .tariff__row > span:first-child { font-size: var(--v-t-sm); }
     .services__list li { grid-template-columns: 1fr; gap: var(--v-1); }
     .services__list .price { grid-row: auto; grid-column: 1; font-size: var(--v-t-base); text-align: left; }
@@ -227,6 +234,9 @@
     .close__tel { justify-self: center; }
     .close__meta { justify-items: center; }
     .foot { justify-content: center; text-align: center; }
+    /* страховка от разъезда при крупном системном шрифте */
+    .v-stack, .season-grid > *, .reviews__list > *, .promise > *,
+    .close__inner > *, .book > *, .services__list li > * { min-width: 0; }
   }
 </style>
 </head>
