@@ -123,7 +123,7 @@
   .services__fig::after { content: ""; position: absolute; inset: auto 0 0 0; height: 55%; background: linear-gradient(to top, rgb(0 0 0 / .85), rgb(0 0 0 / .4) 50%, transparent); }
   @media (max-width: 860px) {
     .services { grid-template-columns: 1fr; gap: var(--v-7); }
-    .services__fig { aspect-ratio: 4 / 3; position: static; }
+    .services__fig { display: none; }
     .tariff__row { grid-template-columns: 5.4rem 1fr 1fr; gap: var(--v-3); }
     .tariff__row .price, .tariff__row > span:first-child { font-size: var(--v-t-sm); }
     .services__list li { grid-template-columns: 1fr; gap: var(--v-1); }
@@ -136,6 +136,10 @@
   .steps::before { content: ""; position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(to bottom, rgb(10 14 20 / .92), rgb(10 14 20 / .66) 50%, rgb(10 14 20 / .92)); }
   .steps__inner { position: relative; z-index: 2; display: grid; gap: var(--v-7); }
+  @media (max-width: 860px) {
+    .steps { background: var(--v-surface); }
+    .steps::before, .v-page .steps__bg { display: none; }
+  }
   .steps__step { max-width: 46rem; }
   .steps__step .v-label { display: block; margin-bottom: var(--v-3); color: var(--v-accent); }
   .steps__step .v-display { font-size: clamp(1.6rem, 1.2rem + 2vw, 3rem); }
@@ -168,7 +172,10 @@
   .promise__facts span { color: var(--v-ink-soft); font-size: var(--v-t-sm); }
   .promise__fig { border-radius: var(--v-radius); overflow: hidden; aspect-ratio: 16 / 10; box-shadow: var(--v-e2); }
   .promise__fig img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 860px) { .promise { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .promise { grid-template-columns: 1fr; }
+    .promise__fig { display: none; }
+  }
 
   /* ---- финал: запись без звонка ------------------------------------------------ */
   .close { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: clamp(6rem, 14vh, 9rem) var(--v-gutter) 0;
@@ -306,7 +313,6 @@
         </div>
         <figure class="services__fig">
           <img src="assets/stack.webp" alt="Станция заправки автокондиционера в боксе" width="1200" height="1600" loading="lazy" decoding="async">
-          <figcaption>Заправка автокондиционера – 2 700 ₽, оборудование уже в боксе</figcaption>
         </figure>
       </div>
     </section>
